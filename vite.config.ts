@@ -7,7 +7,15 @@ export default defineConfig({
     plugins: [
         react(),
         keycloakify({
-            accountThemeImplementation: "none"
+            accountThemeImplementation: "none",
+            // NOTE: This is just to enable theses keys to be overwrote from the Keycloak 
+            // admin console.  
+            kcContextExclusionsFtl: `
+                <@addToXKeycloakifyMessagesIfMessageKey str="rewardEligibility_US" />
+                <@addToXKeycloakifyMessagesIfMessageKey str="rewardEligibility_Mexico" />
+                <@addToXKeycloakifyMessagesIfMessageKey str="rewardEligibility_Canada" />
+                <@addToXKeycloakifyMessagesIfMessageKey str="rewardEligibility_Other" />
+            `
         })
     ]
 });
